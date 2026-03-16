@@ -1,0 +1,166 @@
+# Changelog
+
+All notable changes to spanda are documented here. Each release lists new features, improvements, and breaking changes.
+
+---
+
+## v0.8.0 (Latest)
+
+Major feature release bringing GSAP-class capabilities to spanda: advanced easings, SVG animation, physics plugins, and DOM integration.
+
+### New Features
+
+- **Advanced easings** -- five new parameterized easing curves:
+  - `RoughEase { strength, points, seed }` -- deterministic noise for organic, hand-drawn effects
+  - `SlowMo { ratio, power, yoyo_mode }` -- slow-fast-slow piecewise curve with configurable plateau
+  - `ExpoScale { start_scale, end_scale }` -- exponential perceptual correction for zoom, volume, frequency
+  - `Wiggle { frequency, amplitude }` -- sinusoidal oscillation for jitter, shake, and vibration
+  - `CustomBounce { strength, squash }` -- parabolic bounce arcs with configurable energy and squash deformation
+
+- **DrawSVG** -- stroke-drawing animation helpers:
+  - `draw_on(path_length)` -- animate stroke-dashoffset from full to zero (draw on)
+  - `draw_on_reverse(path_length)` -- animate stroke-dashoffset from zero to full (erase)
+
+- **MorphPath** -- shape morphing between two polygons:
+  - Automatic point count resampling via arc-length-preserving interpolation
+  - Builder pattern with duration, easing, looping support
+  - `resample(points, count)` utility function
+
+- **Inertia + InertiaN\<T\>** -- velocity-based deceleration physics:
+  - Exponential decay model with frame-rate independence
+  - Three presets: `default_flick()`, `heavy()`, `snappy()`
+  - `kick(velocity)` for impulse restarts
+  - Multi-dimensional support via `InertiaN<T: SpringAnimatable>`
+
+- **DragState** -- pure-math drag tracking with velocity EMA:
+  - Bounds, axis lock, and grid snap constraints
+  - `on_pointer_up()` returns `InertiaN<[f32; 2]>` for throw physics
+
+- **WASM-DOM plugins** (requires `features = ["wasm-dom"]`):
+  - `Observer` -- unified pointer/touch/mouse event normalizer
+  - `FlipState` / `FlipAnimation` -- First-Last-Invert-Play layout animations
+  - `SplitText` -- character/word splitting with staggered timeline generation
+  - `ScrollSmoother` -- spring-physics smooth scrolling
+  - `Draggable` -- DOM-bound drag with pointer capture
+
+- **New `wasm-dom` feature flag** -- gates all DOM-dependent APIs separately from core WASM support
+
+---
+
+## v0.7.0
+
+Colour interpolation release. Perceptually uniform colour animation via the `palette` crate.
+
+### New Features
+
+- **Colour space wrappers** for perceptually correct interpolation:
+  - `InLab(Srgba)` -- interpolate in CIE L\*a\*b\* space
+  - `InOklch(Srgba)` -- interpolate in OKLCh space with shortest-arc hue
+  - `InLinear(Srgba)` -- interpolate in linear sRGB (physically correct blending)
+
+- **`Interpolate` implementations** for 9 `palette` colour types: `Srgba`, `Srgb`, `LinSrgba`, `LinSrgb`, `Lab`, `Laba`, `Oklch`, `Oklcha`, `Hsla`
+
+- **`SpringAnimatable` implementations** for all palette colour types -- spring-animated colours
+
+- **Convenience functions**: `lerp_in_lab`, `lerp_in_oklch`, `lerp_in_linear` for one-off colour blending without wrappers
+
+- Shortest-arc hue interpolation for hue-based colour types (Oklch, Hsla)
+
+---
+
+## v0.6.0
+
+WASM and web polish release. Enhanced `RafDriver` and framework integration guides.
+
+### New Features
+
+- **RafDriver enhancements**:
+  - `pause()` / `resume()` for animation lifecycle control
+  - `set_time_scale(scale)` for global speed adjustment
+  - `on_visibility_change(hidden)` to handle tab backgrounding without dt spikes
+  - Delta-time capping to prevent animation jumps
+
+- **`start_raf_loop(callback)`** -- self-scheduling `requestAnimationFrame` loop helper
+
+- **Leptos integration guide** with working reactive signal patterns
+
+- **Dioxus integration guide** with coroutine-based tick loop patterns
+
+---
+
+## v0.5.0
+
+Generics and path system release. Multi-dimensional springs and full SVG motion path support.
+
+### New Features
+
+- **`SpringN<T: SpringAnimatable>`** -- generic multi-dimensional spring for 2D, 3D, 4D physics
+- **`SpringAnimatable` trait** -- component array approach (`to_components` / `from_components`)
+- **Full Motion Path system**:
+  - `CatmullRomSpline` -- smooth curve through points with tension control
+  - `PolyPath` -- smooth path through `[f32; 2]` arrays with arc-length parameterization (256-sample LUT)
+  - `CompoundPath` -- multi-segment path from SVG-style commands (M/L/Q/C/Z)
+- **`SvgPathParser::parse(d)`** -- zero-dependency SVG `d` attribute string parser
+- **`Easing::CubicBezier(x1, y1, x2, y2)`** -- CSS `cubic-bezier()` equivalent with Newton-Raphson solver
+- **`Easing::Steps(n)`** -- CSS `steps()` equivalent
+- **Bevy enhancements**: `SpringSettled` event, `AnimationLabel` component
+
+---
+
+## v0.3.0
+
+Scroll and motion path release. Scroll-linked animations and curve-based interpolation.
+
+### New Features
+
+- **`ScrollDriver` / `ScrollClock`** -- map scroll position to animation progress instead of wall time
+- **Relative timeline positioning** with the `At` enum:
+  - `At::Start` -- absolute start
+  - `At::End` -- after all existing entries
+  - `At::Label("name")` -- align with a labelled entry
+  - `At::Offset(seconds)` -- offset from the last-added entry
+- **`BezierPath<T>`** -- linear, quadratic, and cubic Bezier segments for any `Clone` type
+- **`MotionPath<T>`** and **`MotionPathTween<T>`** -- animate values along multi-segment curves
+
+---
+
+## v0.2.0
+
+Ergonomics release. Stagger utilities, tween looping, and value modifiers.
+
+### New Features
+
+- **Stagger utilities** -- `spanda::timeline::stagger(animations, delay)` for automatic offset calculation
+- **Tween looping** -- `Loop::Once`, `Loop::Times(n)`, `Loop::Forever`, `Loop::PingPong` on individual tweens
+- **Time scale control** -- `set_time_scale(scale)` on `Tween` and `Timeline`
+- **Full callback system** -- `on_start`, `on_update(|value|)`, `on_complete` on `Tween`
+- **Value modifiers** -- `snap_to(grid)`, `round_to(decimals)`, and custom `Fn(T) -> T` post-processors
+
+---
+
+## v0.1.0
+
+Initial release. Core animation engine with Bevy and WASM integrations.
+
+### Core
+
+- **Traits**: `Interpolate`, `Animatable` (blanket), `Update` -- the three foundational traits
+- **31 easing curves** + `Custom(fn(f32) -> f32)` variant
+- **`Tween<T>`** -- interpolate any `Animatable` value with duration, easing, delay
+- **`KeyframeTrack<T>`** -- multi-stop keyframe animations with per-segment easing
+- **`Timeline`** -- concurrent composition with labelled entries at time offsets
+- **`Sequence`** -- sequential composition (chain end-to-end)
+- **`Spring`** -- 1D damped harmonic oscillator with 4 presets (gentle, wobbly, stiff, slow)
+- **`Clock` trait** + implementations: `WallClock`, `ManualClock`, `MockClock`
+- **`AnimationDriver`** -- manages multiple concurrent animations with auto-cleanup
+- **`AnimationDriverArc`** -- thread-safe `Arc<Mutex<>>` wrapper
+
+### Integrations
+
+- **Bevy**: `SpandaPlugin`, `TweenCompleted` event, `spanda_tick_tween` system
+- **WASM**: `RafDriver` for `requestAnimationFrame`-based animation loops
+
+### Architecture
+
+- `no_std` compatible core (no heap allocation required for basic types)
+- Feature flags: `std` (default), `bevy`, `wasm`, `serde`

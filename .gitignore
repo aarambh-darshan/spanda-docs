@@ -1,0 +1,50 @@
+# ==============================
+# OS Files
+# ==============================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# Editor / IDE
+# ==============================
+
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ==============================
+# Node / Package Managers
+# (only if you ever use tools like docs generators)
+# ==============================
+
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ==============================
+# Build / Generated Docs
+# ==============================
+
+dist/
+build/
+site/
+
+# ==============================
+# Temporary Files
+# ==============================
+
+*.tmp
+*.temp
+*.log
+
+# ==============================
+# Rust (if examples or tooling added later)
+# ==============================
+
+target/
+Cargo.lock
