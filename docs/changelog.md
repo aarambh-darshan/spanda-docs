@@ -4,7 +4,33 @@ All notable changes to spanda are documented here. Each release lists new featur
 
 ---
 
-## v0.8.0 (Latest)
+## v0.9.0 (Latest)
+
+Hardware-acceleration and layout release. Massively parallel GPU batch animation, automatic FLIP-style layout transitions, and platform-agnostic gesture recognition.
+
+### New Features
+
+- **GPU Compute Shaders** (requires `features = ["gpu"]`):
+  - `GpuAnimationBatch` -- batch evaluate thousands of `f32` tweens on the GPU via `wgpu`
+  - `GpuContext` -- shared device and queue abstraction
+  - Automatic CPU fallback with `new_auto()` when no GPU adapter is available
+  - WGSL compute shader mapping 10 core easing functions
+
+- **Layout Animation**:
+  - `LayoutAnimator` -- automatic FLIP-style transitions by tracking DOM element bounding rects
+  - `Rect` -- captured element geometry
+  - `SharedElementTransition` -- cross-view hero animations
+  - DOM binding via `wasm-dom` feature
+
+- **Gesture Recognition**:
+  - `GestureRecognizer` -- platform-agnostic detection via unified `PointerData`
+  - `Gesture` variants: `Tap`, `LongPress`, `Swipe`, `Pinch`, `Rotate`
+  - `GestureConfig` -- configurable detection thresholds
+  - Multi-touch handling and simultaneous pinch/rotate detection
+
+---
+
+## v0.8.0
 
 Major feature release bringing GSAP-class capabilities to spanda: advanced easings, SVG animation, physics plugins, and DOM integration.
 
