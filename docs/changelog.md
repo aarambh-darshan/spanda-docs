@@ -4,7 +4,13 @@ All notable changes to spanda are documented here. Each release lists new featur
 
 ---
 
-## v0.9.0 (Latest)
+## 0.9.1  (Latest)
+
+### Fixed
+- Added missing `HtmlCollection` feature to `web-sys` dependency
+  (required for `wasm-dom` plugin DOM traversal)
+
+## v0.9.0
 
 Hardware-acceleration and layout release. Massively parallel GPU batch animation, automatic FLIP-style layout transitions, and platform-agnostic gesture recognition.
 

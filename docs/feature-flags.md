@@ -215,7 +215,7 @@ async fn animate() {
 Hardware-accelerated rendering for massively parallel animation evaluation.
 
 ```toml
-spanda = { version = "0.9", features = ["gpu"] }
+spanda = { version = "0.9.1", features = ["gpu"] }
 ```
 
 ### What it enables
