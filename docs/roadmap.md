@@ -4,100 +4,27 @@ Future plans for spanda. This roadmap outlines what has been delivered, what is 
 
 ---
 
-## Current Status: v0.8.0
+## Current Status: v0.9.0
 
-spanda v0.8.0 is the most feature-complete release to date, with GSAP-class capabilities across the board:
+spanda v0.9.0 is the most feature-complete release to date, introducing hardware-accelerated rendering and advanced layout features:
 
 | Area | Status |
 |------|--------|
 | Core traits, Tween, Keyframe, Timeline, Sequence | Stable |
 | 38+ easing curves (including 5 advanced parameterized) | Stable |
-| Spring + SpringN\<T\> physics | Stable |
+| Spring + SpringN\\<T\\> physics | Stable |
 | Clock, Driver, AnimationDriver | Stable |
 | Motion paths (PolyPath, CompoundPath, SvgPathParser) | Stable |
 | ScrollDriver / ScrollClock | Stable |
-| DrawSVG, MorphPath | New in 0.8 |
-| Inertia, DragState | New in 0.8 |
-| Colour interpolation (Lab, Oklch, Linear) | Stable since 0.7 |
-| WASM-DOM plugins (Observer, FLIP, SplitText, etc.) | New in 0.8 |
+| DrawSVG, MorphPath | Stable |
+| Inertia, DragState | Stable |
+| Colour interpolation (Lab, Oklch, Linear) | Stable |
+| WASM-DOM plugins (Observer, FLIP, SplitText, etc.) | Stable |
 | Bevy integration | Stable |
 | WASM / RafDriver | Stable |
-
----
-
-## v0.9.0 -- GPU & Layout (Planned)
-
-The v0.9 release focuses on performance-critical and layout-aware animation.
-
-### GPU Compute Shaders
-
-Offload large-scale animation workloads to the GPU for massively parallel evaluation.
-
-```rust
-use spanda::gpu::GpuAnimationBatch;
-
-// Batch 10,000 particle tweens into a single GPU dispatch
-let mut batch = GpuAnimationBatch::new(device, queue);
-for i in 0..10_000 {
-    batch.push(Tween::new(0.0_f32, 1.0).duration(rng.gen_range(0.5..2.0)).build());
-}
-
-// Single GPU dispatch evaluates all tweens
-batch.tick(dt);
-let positions: &[f32] = batch.read_back();
-```
-
-Planned features:
-- wgpu-based compute shader backend
-- Automatic batching of homogeneous tween types
-- Read-back to CPU or direct GPU buffer output (for Bevy render pipelines)
-- Fallback to CPU when GPU is unavailable
-
-### Layout Animation
-
-Automatic FLIP-style layout transitions without manual capture/diff.
-
-```rust
-use spanda::layout::LayoutAnimator;
-
-let mut layout = LayoutAnimator::new();
-layout.track(&element, "card-1");
-
-// After DOM mutation, animate all tracked elements to new positions
-layout.animate_to_new_positions(0.4, Easing::EaseOutCubic);
-```
-
-Planned features:
-- Automatic `getBoundingClientRect` diffing
-- Batch FLIP for lists (reorder, add, remove)
-- Shared element transitions across views
-- Integration with Leptos and Dioxus component lifecycles
-
-### Gesture Recognition
-
-Higher-level gesture detection built on top of `Observer` and `DragState`.
-
-```rust
-use spanda::gesture::{GestureRecognizer, Gesture};
-
-let mut recognizer = GestureRecognizer::new(&element);
-
-recognizer.on_gesture(|gesture| match gesture {
-    Gesture::Swipe { direction, velocity } => handle_swipe(direction, velocity),
-    Gesture::Pinch { scale, center } => handle_zoom(scale, center),
-    Gesture::Rotate { angle, center } => handle_rotation(angle, center),
-    Gesture::LongPress { position, duration } => show_context_menu(position),
-    _ => {}
-});
-```
-
-Planned features:
-- Swipe detection with direction and velocity
-- Pinch-to-zoom with scale factor
-- Two-finger rotation
-- Long press with configurable threshold
-- Tap vs drag disambiguation
-- Multi-touch support
+| GPU batch compute shaders (wgpu) | New in 0.9 |
+| Layout Animation (FLIP) | New in 0.9 |
+| Gesture Recognition (Tap, Swipe, Pinch, Rotate) | New in 0.9 |
 
 ---
 

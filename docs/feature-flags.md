@@ -14,6 +14,7 @@ Complete reference for all spanda Cargo feature flags. Each flag controls what f
 | `split_text` | No | None | `SplitText` utility for character/word/line text splitting |
 | `serde` | No | `serde` | `Serialize` / `Deserialize` on all public types |
 | `tokio` | No | `tokio` | `async` / `.await` support for timeline completion |
+| `gpu` | No | `wgpu`, `pollster`, `bytemuck` | Hardware-accelerated GPU compute shader batch animation |
 
 ---
 
@@ -205,6 +206,34 @@ async fn animate() {
     timeline.play().await;
     println!("Animation complete!");
 }
+```
+
+---
+
+## `gpu`
+
+Hardware-accelerated rendering for massively parallel animation evaluation.
+
+```toml
+spanda = { version = "0.9", features = ["gpu"] }
+```
+
+### What it enables
+
+- **`GpuAnimationBatch`** -- evaluate thousands of `Tween<f32>` simultaneously
+- **`GpuContext`** -- wrapper for `wgpu::Device` and `wgpu::Queue`
+- **CPU Fallback** -- `GpuAnimationBatch::new_auto()` falls back to a multi-threaded CPU implementation if no adapter is found
+
+```rust
+use spanda::gpu::GpuAnimationBatch;
+use spanda::{Tween, Easing};
+
+let mut batch = GpuAnimationBatch::new_auto();
+batch.push(Tween::new(0.0_f32, 100.0).duration(1.0).build());
+
+batch.tick(1.0 / 60.0);
+let out = batch.read_back();
+println!("First item position: {}", out[0]);
 ```
 
 ---

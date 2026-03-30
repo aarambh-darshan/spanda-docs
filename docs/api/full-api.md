@@ -1,6 +1,6 @@
 # Full API Reference
 
-Complete listing of all public types, traits, functions, and methods in spanda v0.8.0, organized by module.
+Complete listing of all public types, traits, functions, and methods in spanda v0.9.0, organized by module.
 
 ---
 
@@ -346,6 +346,52 @@ Complete listing of all public types, traits, functions, and methods in spanda v
 | `PointerEvent` | struct | `{ x, y, client_x, client_y, pressure, device, button, timestamp }` | 0.8.0 |
 | `DeviceType` | enum | `Mouse, Touch, Pen` | 0.8.0 |
 | `ObserverOptions` | struct | `{ prevent_default, capture, passive }` | 0.8.0 |
+
+---
+
+## GPU Compute (`spanda::gpu`) -- requires `gpu` feature
+
+| Name | Kind | Signature | Since |
+|------|------|-----------|-------|
+| `GpuAnimationBatch` | struct | `pub struct GpuAnimationBatch` | 0.9.0 |
+| `GpuContext` | struct | `pub struct GpuContext` | 0.9.0 |
+| `new_auto` | fn | `pub fn new_auto() -> Self` | 0.9.0 |
+| `new_cpu_fallback` | fn | `pub fn new_cpu_fallback() -> Self` | 0.9.0 |
+| `try_create_gpu_context` | fn | `pub async fn try_create_gpu_context() -> Option<GpuContext>` | 0.9.0 |
+| `push` | fn | `pub fn push(&mut self, tween: Tween<f32>)` | 0.9.0 |
+| `tick` | fn | `pub fn tick(&mut self, dt: f32)` | 0.9.0 |
+| `read_back` | fn | `pub fn read_back(&self) -> &[f32]` | 0.9.0 |
+
+---
+
+## Layout Animation (`spanda::layout`)
+
+| Name | Kind | Signature | Since |
+|------|------|-----------|-------|
+| `LayoutAnimator` | struct | `pub struct LayoutAnimator` | 0.9.0 |
+| `LayoutAnimation` | struct | `pub struct LayoutAnimation` | 0.9.0 |
+| `Rect` | struct | `pub struct Rect { pub x, pub y, pub w, pub h }` | 0.9.0 |
+| `SharedElementTransition` | struct | `pub struct SharedElementTransition` | 0.9.0 |
+| `track` | fn | `pub fn track(&mut self, id: &str, rect: Rect)` | 0.9.0 |
+| `compute_transitions` | fn | `pub fn compute_transitions(&mut self, new_rects: &[(&str, Rect)], dur: f32, ease: Easing)` | 0.9.0 |
+| `update` | fn | `pub fn update(&mut self, dt: f32)` | 0.9.0 |
+| `css_transform` | fn | `pub fn css_transform(&self, id: &str) -> Option<String>` | 0.9.0 |
+
+---
+
+## Gesture Recognition (`spanda::gesture`)
+
+| Name | Kind | Signature | Since |
+|------|------|-----------|-------|
+| `GestureRecognizer` | struct | `pub struct GestureRecognizer` | 0.9.0 |
+| `GestureConfig` | struct | `pub struct GestureConfig` | 0.9.0 |
+| `Gesture` | enum | `Tap, LongPress, Swipe, Pinch, Rotate` | 0.9.0 |
+| `SwipeDirection` | enum | `Up, Down, Left, Right` | 0.9.0 |
+| `new` | fn | `pub fn new() -> Self` | 0.9.0 |
+| `with_config` | fn | `pub fn with_config(config: GestureConfig) -> Self` | 0.9.0 |
+| `on_pointer_down` | fn | `pub fn on_pointer_down(&mut self, pointer: PointerData)` | 0.9.0 |
+| `update` | fn | `pub fn update(&mut self, dt: f32) -> Option<Gesture>` | 0.9.0 |
+| `on_pointer_up` | fn | `pub fn on_pointer_up(&mut self, pointer: PointerData) -> Option<Gesture>` | 0.9.0 |
 
 ---
 

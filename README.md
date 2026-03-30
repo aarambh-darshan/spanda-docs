@@ -130,6 +130,30 @@ Utilities for WebAssembly environments.
 
 ---
 
+# Layout Animation
+
+Modules for FLIP-style layout transitions.
+
+* layout
+
+---
+
+# Gesture Recognition
+
+Platform-agnostic gesture detection.
+
+* gesture
+
+---
+
+# GPU Compute
+
+Hardware-accelerated batch animation.
+
+* gpu
+
+---
+
 # Framework Integrations
 
 Guides for using Spanda with Rust frameworks.
