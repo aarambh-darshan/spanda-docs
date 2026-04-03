@@ -88,6 +88,21 @@ pub struct PointerData {
 
 ---
 
+## Callbacks & Click Detection
+
+`DragState` now supports integrated callbacks and distinguishes between a click/tap and a deliberate drag:
+
+```rust
+let mut drag = DragState::new()
+    .with_click_threshold(5.0) // Must move 5px to be considered a drag
+    .on_drag_start(|pos| println!("Started dragging at {:?}", pos))
+    .on_drag_end(|pos, vel| println!("Ended drag at {:?} with velocity {:?}", pos, vel))
+    .on_click(|pos| println!("Clicked (no drag) at {:?}", pos))
+    .on_throw_update(|pos, vel| println!("Throwing... {:?} @ {:?}", pos, vel));
+```
+
+---
+
 ## API Reference
 
 | Name | Kind | Signature | Since |
@@ -105,3 +120,9 @@ pub struct PointerData {
 | `position` | fn | `pub fn position(&self) -> [f32; 2]` | 0.8.0 |
 | `velocity` | fn | `pub fn velocity(&self) -> [f32; 2]` | 0.8.0 |
 | `is_dragging` | fn | `pub fn is_dragging(&self) -> bool` | 0.8.0 |
+| `with_click_threshold` | fn | `pub fn with_click_threshold(mut self, threshold: f32) -> Self` | 0.9.2 |
+| `on_drag_start` | fn | `pub fn on_drag_start<F: FnMut([f32; 2]) + 'static>(&mut self, f: F) -> &mut Self` | 0.9.2 |
+| `on_drag_end` | fn | `pub fn on_drag_end<F: FnMut([f32; 2], [f32; 2]) + 'static>(&mut self, f: F) -> &mut Self` | 0.9.2 |
+| `on_click` | fn | `pub fn on_click<F: FnMut([f32; 2]) + 'static>(&mut self, f: F) -> &mut Self` | 0.9.2 |
+| `on_throw_update` | fn | `pub fn on_throw_update<F: FnMut([f32; 2], [f32; 2]) + 'static>(&mut self, f: F) -> &mut Self` | 0.9.2 |
+| `click_threshold` | field | `pub click_threshold: f32` | 0.9.2 |

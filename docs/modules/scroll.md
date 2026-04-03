@@ -73,5 +73,10 @@ clock.set_range(200.0, 800.0);
 | `cancel_all` | fn | `pub fn cancel_all(&mut self)` | 0.3.0 |
 | `active_count` | fn | `pub fn active_count(&self) -> usize` | 0.3.0 |
 | `clock` | fn | `pub fn clock(&self) -> &ScrollClock` | 0.3.0 |
+| `nearest_snap_point` | fn | `pub fn nearest_snap_point(&self) -> Option<f32>` | 0.9.2 |
+| `on_enter` | fn | `pub fn on_enter<F: FnMut() + 'static>(&mut self, f: F) -> &mut Self` | 0.9.2 |
+| `on_leave` | fn | `pub fn on_leave<F: FnMut() + 'static>(&mut self, f: F) -> &mut Self` | 0.9.2 |
+| `on_enter_back` | fn | `pub fn on_enter_back<F: FnMut() + 'static>(&mut self, f: F) -> &mut Self` | 0.9.2 |
+| `on_leave_back` | fn | `pub fn on_leave_back<F: FnMut() + 'static>(&mut self, f: F) -> &mut Self` | 0.9.2 |
 | `ScrollClock::new` | fn | `pub fn new(start: f32, end: f32) -> Self` | 0.3.0 |
 | `set_range` | fn | `pub fn set_range(&mut self, start: f32, end: f32)` | 0.3.0 |

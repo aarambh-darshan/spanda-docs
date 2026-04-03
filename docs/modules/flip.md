@@ -71,6 +71,19 @@ anim.transform()                          // (tx, ty, sx, sy) tuple
 anim.css_transform()                      // CSS transform string
 ```
 
+### Callbacks
+
+React to the lifecycle of the FLIP animation:
+
+```rust
+anim.on_enter(|| println!("Flip animation starting"))
+    .on_leave(|| println!("Flip animation interrupted/cancelled"))
+    .on_complete(|| {
+        println!("Animation complete, cleaning up properties");
+        element.style().remove_property("transform");
+    });
+```
+
 ---
 
 ## API Reference
@@ -85,3 +98,6 @@ anim.css_transform()                      // CSS transform string
 | `FlipState::diff` | fn | `pub fn diff(first: &Self, last: &Self) -> FlipAnimationBuilder` | 0.8.0 |
 | `css_transform` | fn | `pub fn css_transform(&self) -> String` | 0.8.0 |
 | `transform` | fn | `pub fn transform(&self) -> (f32, f32, f32, f32)` | 0.8.0 |
+| `FlipAnimation::on_enter` | fn | `pub fn on_enter<F: FnMut() + 'static>(mut self, f: F) -> Self` | 0.9.2 |
+| `FlipAnimation::on_leave` | fn | `pub fn on_leave<F: FnMut() + 'static>(mut self, f: F) -> Self` | 0.9.2 |
+| `FlipAnimation::on_complete` | fn | `pub fn on_complete<F: FnMut() + 'static>(mut self, f: F) -> Self` | 0.9.2 |

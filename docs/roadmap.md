@@ -4,9 +4,9 @@ Future plans for spanda. This roadmap outlines what has been delivered, what is 
 
 ---
 
-## Current Status: v0.9.0
+## Current Status: v0.9.2
 
-spanda v0.9.0 is the most feature-complete release to date, introducing hardware-accelerated rendering and advanced layout features:
+spanda v0.9.2 is the most robust and stable release to date, focusing on Rust 2024 Edition and Bevy 0.18 updates:
 
 | Area | Status |
 |------|--------|

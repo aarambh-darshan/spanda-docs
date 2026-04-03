@@ -63,6 +63,18 @@ tween.update(dt);
 let [x, y] = tween.value();
 ```
 
+### Proximity & Projection
+
+You can project world coordinates onto the path to find the closest point and the relative progress:
+
+```rust
+// Find nearest coordinate matching the point
+let (closest_x, closest_y) = path.closest_point([250.0, 150.0]);
+
+// Find the proportional index map (0.0 to 1.0) for the coordinate
+let progress = path.get_relative_position([250.0, 150.0]);
+```
+
 ---
 
 ## PolyPath (Catmull-Rom)
@@ -138,6 +150,8 @@ pub enum BezierPath<T: Clone> {
 | `rotation` | fn | `pub fn rotation(&self, u: f32) -> f32` | 0.5.0 |
 | `rotation_deg` | fn | `pub fn rotation_deg(&self, u: f32) -> f32` | 0.5.0 |
 | `arc_length` | fn | `pub fn arc_length(&self) -> f32` | 0.5.0 |
+| `get_relative_position` | fn | `pub fn get_relative_position(&self, point: [f32; 2]) -> f32` | 0.9.2 |
+| `closest_point` | fn | `pub fn closest_point(&self, point: [f32; 2]) -> (f32, f32)` | 0.9.2 |
 | `MotionPath<T>` | struct | `pub struct MotionPath<T: Clone>` | 0.3.0 |
 | `MotionPathTween<T>` | struct | `pub struct MotionPathTween<T: Interpolate + Clone>` | 0.3.0 |
 | `BezierPath<T>` | enum | `pub enum BezierPath<T: Clone> { Linear, Quadratic, Cubic }` | 0.3.0 |

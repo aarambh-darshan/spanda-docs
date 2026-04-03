@@ -53,12 +53,28 @@ tl.resume();
 tl.seek(0.5);              // Jump to 0.5 seconds
 tl.reset();
 tl.set_time_scale(2.0);    // Double speed
+
+// Programmatically insert a pause point mid-timeline
+tl.add_pause(2.0);         // Timeline pauses when playback hits 2.0s
+```
+
+### Metrics & Properties
+
+```rust
+let dur = tl.total_duration();   // Total length of timeline
+let prog = tl.total_progress();  // 0.0 to 1.0 overall progress
+
+// Retrieve entries using a label filtering closure
+let entry_labels: Vec<&str> = tl.get_entries_by_label(|l| l.starts_with("enter")).collect();
 ```
 
 ### Callbacks (std only)
 
 ```rust
 tl.on_finish(|| println!("Timeline complete!"));
+
+// Invoke an arbitrary closure mid-timeline at 1.5 seconds
+tl.call(1.5, || println!("Halfway there!"));
 ```
 
 ---
@@ -109,13 +125,18 @@ let tl = stagger(tweens, 0.05); // 50ms between each start
 | `Timeline::new` | fn | `pub fn new() -> Self` | 0.1.0 |
 | `add` | fn | `pub fn add<A: Update + 'static>(self, label: &str, animation: A, start_at: f32) -> Self` | 0.1.0 |
 | `add_at` | fn | `pub fn add_at<A: Update + 'static>(&mut self, label: &str, animation: A, duration: f32, at: At<'_>)` | 0.3.0 |
+| `add_pause` | fn | `pub fn add_pause(&mut self, time: f32)` | 0.9.2 |
+| `call` | fn | `pub fn call<F: FnMut() + 'static>(&mut self, time: f32, callback: F)` | 0.9.2 |
+| `get_entries_by_label` | fn | `pub fn get_entries_by_label<'a, F>(&'a self, predicate: F) -> impl Iterator<Item = &'a str>` | 0.9.2 |
 | `play` | fn | `pub fn play(&mut self)` | 0.1.0 |
 | `pause` | fn | `pub fn pause(&mut self)` | 0.1.0 |
 | `resume` | fn | `pub fn resume(&mut self)` | 0.1.0 |
 | `seek` | fn | `pub fn seek(&mut self, t: f32)` | 0.1.0 |
 | `reset` | fn | `pub fn reset(&mut self)` | 0.1.0 |
 | `duration` | fn | `pub fn duration(&self) -> f32` | 0.1.0 |
+| `total_duration` | fn | `pub fn total_duration(&self) -> f32` | 0.9.2 |
 | `progress` | fn | `pub fn progress(&self) -> f32` | 0.1.0 |
+| `total_progress` | fn | `pub fn total_progress(&self) -> f32` | 0.9.2 |
 | `state` | fn | `pub fn state(&self) -> &TimelineState` | 0.1.0 |
 | `set_time_scale` | fn | `pub fn set_time_scale(&mut self, scale: f32)` | 0.1.0 |
 | `on_finish` | fn | `pub fn on_finish<F: FnMut() + 'static>(&mut self, callback: F)` | 0.1.0 |

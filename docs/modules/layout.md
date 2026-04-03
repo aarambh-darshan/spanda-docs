@@ -6,7 +6,7 @@ Automatic FLIP-style layout animation. Tracks element geometries and computes sm
 
 Animating DOM elements as they reorder, enter, or leave the screen is historically difficult because browsers calculate layout instantly. The `LayoutAnimator` implements the FLIP technique (First, Last, Invert, Play) entirely in Rust structure using pure-math `Rect` structs. 
 
-Available since **v0.9.0**.
+Available since **v0.9.2**.
 
 ---
 

@@ -10,8 +10,8 @@ Requires `features = ["bevy"]`.
 
 ```toml
 [dependencies]
-spanda = { version = "0.8", features = ["bevy"] }
-bevy = "0.13"
+spanda = { version = "0.9.2", features = ["bevy"] }
+bevy = "0.18.1"
 ```
 
 ---
@@ -182,7 +182,7 @@ Fired when a tween reaches its end:
 use spanda::integrations::bevy::TweenCompleted;
 
 fn on_tween_done(
-    mut events: EventReader<TweenCompleted>,
+    mut events: MessageReader<TweenCompleted>,
     mut commands: Commands,
 ) {
     for event in events.read() {
@@ -200,7 +200,7 @@ Fired when a spring's velocity drops below epsilon:
 ```rust
 use spanda::integrations::bevy::SpringSettled;
 
-fn on_spring_settled(mut events: EventReader<SpringSettled>) {
+fn on_spring_settled(mut events: MessageReader<SpringSettled>) {
     for event in events.read() {
         info!("Spring on entity {:?} has settled", event.entity);
     }

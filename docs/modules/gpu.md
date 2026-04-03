@@ -6,7 +6,7 @@ Hardware-accelerated rendering for massively parallel animation evaluation. Offl
 
 Complex particle systems or data visualisations often require tens of thousands of simultaneous tweens. Evaluating these on the CPU, even multithreaded, can become a bottleneck. The `GpuAnimationBatch` solves this by transferring animation data to GPU buffers and running a compiled WGSL compute shader to process them all simultaneously.
 
-Available since **v0.9.0**. Requires the `gpu` feature.
+Available since **v0.9.2**. Requires the `gpu` feature.
 
 ---
 

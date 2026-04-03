@@ -8,7 +8,7 @@ Disable the default `std` feature:
 
 ```toml
 [dependencies]
-spanda = { version = "0.8", default-features = false }
+spanda = { version = "0.9.2", default-features = false }
 ```
 
 This compiles spanda with `#![no_std]`, using only `core` and `alloc` (for `Vec` in paths and timelines). If your target has no allocator, see the allocation-free section below.
