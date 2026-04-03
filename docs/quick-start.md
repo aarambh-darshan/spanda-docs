@@ -143,7 +143,7 @@ For browser-based animations, enable the `wasm` feature:
 
 ```toml
 [dependencies]
-spanda = { version = "0.8", features = ["wasm"] }
+spanda = { version = "0.9.2", features = ["wasm"] }
 wasm-bindgen = "0.2"
 ```
 

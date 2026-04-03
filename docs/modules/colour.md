@@ -81,6 +81,23 @@ let mid = lerp_in_linear(red, blue, 0.5); // Linear RGB midpoint
 
 ---
 
+## Parsing Colours
+
+Spanda provides utilities to parse strings into `Srgba` colors. It supports hex codes (3, 4, 6, or 8 digits) and standard CSS named colors.
+
+```rust
+use spanda::colour::{parse_hex, parse_named, parse_color};
+
+let hex_red = parse_hex("#FF0000").unwrap();
+let named_blue = parse_named("blue").unwrap();
+
+// Auto-detect format
+let transparent = parse_color("transparent").unwrap();
+let also_red = parse_color("#f00").unwrap();
+```
+
+---
+
 ## Spring-animated colours
 
 All colour wrappers implement `SpringAnimatable`:
@@ -118,3 +135,6 @@ This means you can use them directly with `Tween` without any wrapper — but th
 | `lerp_in_lab` | fn | `pub fn lerp_in_lab(a: Srgba, b: Srgba, t: f32) -> Srgba` | 0.7.0 |
 | `lerp_in_oklch` | fn | `pub fn lerp_in_oklch(a: Srgba, b: Srgba, t: f32) -> Srgba` | 0.7.0 |
 | `lerp_in_linear` | fn | `pub fn lerp_in_linear(a: Srgba, b: Srgba, t: f32) -> Srgba` | 0.7.0 |
+| `parse_hex` | fn | `pub fn parse_hex(s: &str) -> Result<Srgba, ParseColorError>` | 0.9.2 |
+| `parse_named` | fn | `pub fn parse_named(name: &str) -> Result<Srgba, ParseColorError>` | 0.9.2 |
+| `parse_color` | fn | `pub fn parse_color(s: &str) -> Result<Srgba, ParseColorError>` | 0.9.2 |

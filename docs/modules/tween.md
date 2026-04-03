@@ -89,6 +89,8 @@ match tween.state() {
 ```rust
 tween.on_start(|| println!("Animation started!"));
 tween.on_update(|val| println!("Current: {val:.2}"));
+tween.on_repeat(|count| println!("Repeating for the {count} time!"));
+tween.on_reverse_complete(|| println!("Ping-pong reversed complete!"));
 tween.on_complete(|| println!("Done!"));
 ```
 
@@ -133,6 +135,9 @@ Loop::PingPong      // Forward → backward → forward …
 Tween::new(from, to)
 Tween::from_to(from, to)
 Tween::from(from, to)
+
+// Immediately set a value without animating (0-duration):
+Tween::set(value)
 ```
 
 ---
@@ -158,7 +163,10 @@ Tween::from(from, to)
 | `set_time_scale` | fn | `pub fn set_time_scale(&mut self, scale: f32)` | 0.1.0 |
 | `on_start` | fn | `pub fn on_start<F: FnMut() + 'static>(&mut self, f: F)` | 0.1.0 |
 | `on_update` | fn | `pub fn on_update<F: FnMut(T) + 'static>(&mut self, f: F)` | 0.1.0 |
+| `on_repeat` | fn | `pub fn on_repeat<F: FnMut(u32) + 'static>(&mut self, f: F) -> &mut Self` | 0.9.2 |
+| `on_reverse_complete` | fn | `pub fn on_reverse_complete<F: FnMut() + 'static>(&mut self, f: F) -> &mut Self` | 0.9.2 |
 | `on_complete` | fn | `pub fn on_complete<F: FnMut() + 'static>(&mut self, f: F)` | 0.1.0 |
+| `set` | fn | `pub fn set(value: T) -> Tween<T>` | 0.9.2 |
 | `set_modifier` | fn | `pub fn set_modifier<F: Fn(T) -> T + 'static>(&mut self, f: F)` | 0.2.0 |
 | `snap_to` | fn | `pub fn snap_to(grid: f32) -> impl Fn(f32) -> f32` | 0.2.0 |
 | `round_to` | fn | `pub fn round_to(decimals: u32) -> impl Fn(f32) -> f32` | 0.2.0 |

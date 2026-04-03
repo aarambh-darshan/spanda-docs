@@ -10,8 +10,8 @@ No special feature flag is required beyond `wasm` for browser targets or the def
 
 ```toml
 [dependencies]
-spanda = { version = "0.8", features = ["wasm"] }  # for web
-# or just spanda = "0.8" for desktop
+spanda = { version = "0.9.2", features = ["wasm"] }  # for web
+# or just spanda = "0.9.2" for desktop
 dioxus = "0.5"
 ```
 

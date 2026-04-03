@@ -62,6 +62,21 @@ let resampled = resample(&circle_4pts, 5);
 
 ---
 
+## Shape Index Matching
+
+When morphing mismatched shapes, Spanda needs to know which point maps to which point to prevent unpleasant twisting.
+
+```rust
+use spanda::morph::ShapeIndex;
+
+let morph = MorphPath::new(square, diamond)
+    .shape_index(ShapeIndex::auto(&square, &diamond)) // Automatically finds optimal anti-twist rotation
+    .duration(1.0)
+    .build();
+```
+
+---
+
 ## API Reference
 
 | Name | Kind | Signature | Since |
@@ -75,3 +90,6 @@ let resampled = resample(&circle_4pts, 5);
 | `seek` | fn | `pub fn seek(&mut self, t: f32)` | 0.8.0 |
 | `reset` | fn | `pub fn reset(&mut self)` | 0.8.0 |
 | `resample` | fn | `pub fn resample(points: &[[f32; 2]], count: usize) -> Vec<[f32; 2]>` | 0.8.0 |
+| `ShapeIndex` | enum | `pub enum ShapeIndex { Auto, Match(usize) }` | 0.9.2 |
+| `ShapeIndex::auto` | fn | `pub fn auto(from: &[[f32; 2]], to: &[[f32; 2]]) -> Self` | 0.9.2 |
+| `shape_index` | fn | `pub fn shape_index(mut self, index: ShapeIndex) -> Self` | 0.9.2 |

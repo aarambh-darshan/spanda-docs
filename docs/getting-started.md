@@ -6,7 +6,7 @@ Add spanda to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-spanda = "0.8"
+spanda = "0.9.2"
 ```
 
 ### Feature Flags
@@ -15,7 +15,7 @@ spanda = "0.8"
 |------|---------|-------------|
 | `std` | Yes | Wall-clock driver, thread-safe internals, callbacks |
 | `serde` | No | `Serialize` / `Deserialize` on all public types |
-| `bevy` | No | `SpandaPlugin` for Bevy 0.13 — auto-ticks all `Tween` and `Spring` components |
+| `bevy` | No | `SpandaPlugin` for Bevy 0.18.1 — auto-ticks all `Tween` and `Spring` components |
 | `wasm` | No | `RafDriver` — `requestAnimationFrame`-aware animation driver |
 | `wasm-dom` | No | DOM plugins: FLIP, SplitText injection, ScrollSmoother, Draggable, Observer |
 | `palette` | No | Colour interpolation via the `palette` crate (Lab, Oklch, linear sRGB) |
@@ -24,7 +24,7 @@ spanda = "0.8"
 #### Example with multiple features
 
 ```toml
-spanda = { version = "0.8", features = ["wasm", "palette"] }
+spanda = { version = "0.9.2", features = ["wasm", "palette"] }
 ```
 
 #### `no_std` usage
@@ -32,7 +32,7 @@ spanda = { version = "0.8", features = ["wasm", "palette"] }
 Disable the default `std` feature for embedded or `no_std` targets:
 
 ```toml
-spanda = { version = "0.8", default-features = false }
+spanda = { version = "0.9.2", default-features = false }
 ```
 
 You still get: `Tween`, `Spring`, `SpringN`, `KeyframeTrack`, `Timeline`, `Sequence`, `MotionPath`, `Easing`, `MorphPath`, `Inertia`, `DragState`, and `ManualClock` / `MockClock`.

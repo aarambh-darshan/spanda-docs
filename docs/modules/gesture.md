@@ -8,7 +8,7 @@ The `gesture` module takes low-level input structures (like `PointerData`) and t
 
 Because the `GestureRecognizer` relies on the pure-math `PointerData` abstraction, it is 100% platform-agnostic and functions perfectly on Web WASM, Bevy Native, and terminal endpoints alike.
 
-Available since **v0.9.0**.
+Available since **v0.9.2**.
 
 ---
 

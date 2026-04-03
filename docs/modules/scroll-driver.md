@@ -99,6 +99,26 @@ driver.cancel_all();
 
 ---
 
+## Scroll Events & Snapping
+
+`ScrollDriver` provides callbacks for scroll section boundaries and snapping to specific points:
+
+```rust
+// React to scroll direction events
+driver.on_enter(|| println!("Entered scrolling section going down!"));
+driver.on_leave(|| println!("Left scrolling section going down!"));
+driver.on_enter_back(|| println!("Entered scrolling section going back up!"));
+driver.on_leave_back(|| println!("Left scrolling section going back up!"));
+
+// Find nearest snap point for scroll-snapping integration
+driver.snap_points = vec![0.0, 500.0, 1000.0];
+if let Some(target) = driver.nearest_snap_point() {
+    // Animate scroll view to target
+}
+```
+
+---
+
 ## Browser Integration (WASM)
 
 Connect `ScrollDriver` to browser scroll events:
@@ -183,3 +203,8 @@ fn tick(raw_scroll_y: f32) {
 | `cancel_all` | fn | `pub fn cancel_all(&mut self)` | 0.3.0 |
 | `active_count` | fn | `pub fn active_count(&self) -> usize` | 0.3.0 |
 | `clock` | fn | `pub fn clock(&self) -> &ScrollClock` | 0.3.0 |
+| `nearest_snap_point` | fn | `pub fn nearest_snap_point(&self) -> Option<f32>` | 0.9.2 |
+| `on_enter` | fn | `pub fn on_enter<F: FnMut() + 'static>(&mut self, f: F) -> &mut Self` | 0.9.2 |
+| `on_leave` | fn | `pub fn on_leave<F: FnMut() + 'static>(&mut self, f: F) -> &mut Self` | 0.9.2 |
+| `on_enter_back` | fn | `pub fn on_enter_back<F: FnMut() + 'static>(&mut self, f: F) -> &mut Self` | 0.9.2 |
+| `on_leave_back` | fn | `pub fn on_leave_back<F: FnMut() + 'static>(&mut self, f: F) -> &mut Self` | 0.9.2 |

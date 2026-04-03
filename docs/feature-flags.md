@@ -32,7 +32,7 @@ Enabled by default. Provides everything that requires the Rust standard library.
 ### Disabling `std`
 
 ```toml
-spanda = { version = "0.8", default-features = false }
+spanda = { version = "0.9.2", default-features = false }
 ```
 
 With `std` disabled, you still have access to all core primitives (`Tween`, `Spring`, `SpringN`, `KeyframeTrack`, `Timeline`, `Sequence`, `MotionPath`, `MorphPath`, `Inertia`, `DragState`), plus `ManualClock` and `MockClock`.
@@ -44,7 +44,7 @@ With `std` disabled, you still have access to all core primitives (`Tween`, `Spr
 Browser animation support via `requestAnimationFrame`.
 
 ```toml
-spanda = { version = "0.8", features = ["wasm"] }
+spanda = { version = "0.9.2", features = ["wasm"] }
 ```
 
 ### What it enables
@@ -67,7 +67,7 @@ start_raf_loop(move |ts| driver.tick(ts));
 DOM-specific animation plugins. Implies `wasm`.
 
 ```toml
-spanda = { version = "0.8", features = ["wasm-dom"] }
+spanda = { version = "0.9.2", features = ["wasm-dom"] }
 ```
 
 ### What it enables
@@ -85,7 +85,7 @@ spanda = { version = "0.8", features = ["wasm-dom"] }
 Perceptually correct colour interpolation via the `palette` crate.
 
 ```toml
-spanda = { version = "0.8", features = ["palette"] }
+spanda = { version = "0.9.2", features = ["palette"] }
 ```
 
 ### What it enables
@@ -113,7 +113,7 @@ let tween = Tween::new(
 Bevy game engine integration.
 
 ```toml
-spanda = { version = "0.8", features = ["bevy"] }
+spanda = { version = "0.9.2", features = ["bevy"] }
 ```
 
 ### What it enables
@@ -140,7 +140,7 @@ App::new()
 Text splitting for per-character, per-word, or per-line animations.
 
 ```toml
-spanda = { version = "0.8", features = ["split_text"] }
+spanda = { version = "0.9.2", features = ["split_text"] }
 ```
 
 ### What it enables
@@ -165,7 +165,7 @@ for (i, ch) in split.segments().iter().enumerate() {
 Serialisation support for all public types.
 
 ```toml
-spanda = { version = "0.8", features = ["serde"] }
+spanda = { version = "0.9.2", features = ["serde"] }
 ```
 
 ### What it enables
@@ -188,7 +188,7 @@ let json = serde_json::to_string(&config).unwrap();
 Async completion support for timelines.
 
 ```toml
-spanda = { version = "0.8", features = ["tokio"] }
+spanda = { version = "0.9.2", features = ["tokio"] }
 ```
 
 ### What it enables
@@ -215,7 +215,7 @@ async fn animate() {
 Hardware-accelerated rendering for massively parallel animation evaluation.
 
 ```toml
-spanda = { version = "0.9.1", features = ["gpu"] }
+spanda = { version = "0.9.2", features = ["gpu"] }
 ```
 
 ### What it enables

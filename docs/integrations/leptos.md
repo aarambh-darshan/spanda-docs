@@ -10,7 +10,7 @@ No special feature flag is required -- the standard `wasm` feature provides ever
 
 ```toml
 [dependencies]
-spanda = { version = "0.8", features = ["wasm"] }
+spanda = { version = "0.9.2", features = ["wasm"] }
 leptos = "0.6"
 ```
 

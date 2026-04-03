@@ -1,6 +1,6 @@
 # Full API Reference
 
-Complete listing of all public types, traits, functions, and methods in spanda v0.9.0, organized by module.
+Complete listing of all public types, traits, functions, and methods in spanda v0.9.2, organized by module.
 
 ---
 
@@ -56,6 +56,9 @@ Complete listing of all public types, traits, functions, and methods in spanda v
 | `on_start` | fn | `pub fn on_start<F: FnMut() + 'static>(&mut self, f: F)` | 0.1.0 |
 | `on_update` | fn | `pub fn on_update<F: FnMut(T) + 'static>(&mut self, f: F)` | 0.1.0 |
 | `on_complete` | fn | `pub fn on_complete<F: FnMut() + 'static>(&mut self, f: F)` | 0.1.0 |
+| `on_repeat` | fn | `pub fn on_repeat<F: FnMut(u32) + 'static>(&mut self, f: F) -> &mut Self` | 0.9.2 |
+| `on_reverse_complete` | fn | `pub fn on_reverse_complete<F: FnMut() + 'static>(&mut self, f: F) -> &mut Self` | 0.9.2 |
+| `set` | fn | `pub fn set(value: T) -> Tween<T>` | 0.9.2 |
 | `set_modifier` | fn | `pub fn set_modifier<F: Fn(T) -> T + 'static>(&mut self, f: F)` | 0.2.0 |
 | `snap_to` | fn | `pub fn snap_to(grid: f32) -> impl Fn(f32) -> f32` | 0.2.0 |
 | `round_to` | fn | `pub fn round_to(decimals: u32) -> impl Fn(f32) -> f32` | 0.2.0 |
@@ -125,7 +128,8 @@ Complete listing of all public types, traits, functions, and methods in spanda v
 | `KeyframeTrack<T>` | struct | `pub struct KeyframeTrack<T: Animatable>` | 0.1.0 |
 | `Keyframe<T>` | struct | `pub struct Keyframe<T> { time: f32, value: T, easing: Easing }` | 0.1.0 |
 | `KeyframeTrack::new` | fn | `pub fn new(keyframes: Vec<(f32, T, Easing)>) -> Self` | 0.1.0 |
-| `value` | fn | `pub fn value(&self) -> T` | 0.1.0 |
+| `value` | fn | `pub fn value(&self) -> Option<T>` | 0.1.0 |
+| `value_at` | fn | `pub fn value_at(&self, t: f32) -> Option<T>` | 0.9.2 |
 | `progress` | fn | `pub fn progress(&self) -> f32` | 0.1.0 |
 | `duration` | fn | `pub fn duration(&self) -> f32` | 0.1.0 |
 | `is_complete` | fn | `pub fn is_complete(&self) -> bool` | 0.1.0 |
@@ -141,7 +145,11 @@ Complete listing of all public types, traits, functions, and methods in spanda v
 | `Sequence` | struct | `pub struct Sequence` | 0.3.0 |
 | `Timeline::new` | fn | `pub fn new() -> Self` | 0.1.0 |
 | `add` | fn | `pub fn add<A: Update + 'static>(&mut self, label: &str, animation: A, start: f32) -> &mut Self` | 0.1.0 |
+| `add_pause` | fn | `pub fn add_pause(&mut self, time: f32)` | 0.9.2 |
+| `call` | fn | `pub fn call<F: FnMut() + 'static>(&mut self, time: f32, callback: F)` | 0.9.2 |
+| `get_entries_by_label` | fn | `pub fn get_entries_by_label<'a, F>(&'a self, predicate: F) -> impl Iterator<Item = &'a str>` | 0.9.2 |
 | `total_duration` | fn | `pub fn total_duration(&self) -> f32` | 0.1.0 |
+| `total_progress` | fn | `pub fn total_progress(&self) -> f32` | 0.9.2 |
 | `is_complete` | fn | `pub fn is_complete(&self) -> bool` | 0.1.0 |
 | `seek` | fn | `pub fn seek(&mut self, t: f32)` | 0.3.0 |
 | `pause` | fn | `pub fn pause(&mut self)` | 0.3.0 |
@@ -178,6 +186,8 @@ Complete listing of all public types, traits, functions, and methods in spanda v
 | `arc_length` | fn | `pub fn arc_length(&self) -> f32` | 0.5.0 |
 | `start_offset` | fn | `pub fn start_offset(self, offset: f32) -> Self` | 0.5.0 |
 | `end_offset` | fn | `pub fn end_offset(self, offset: f32) -> Self` | 0.5.0 |
+| `get_relative_position` | fn | `pub fn get_relative_position(&self, point: [f32; 2]) -> f32` | 0.9.2 |
+| `closest_point` | fn | `pub fn closest_point(&self, point: [f32; 2]) -> (f32, f32)` | 0.9.2 |
 | `tangent_angle` | fn | `pub fn tangent_angle(tangent: [f32; 2]) -> f32` | 0.5.0 |
 | `tangent_angle_deg` | fn | `pub fn tangent_angle_deg(tangent: [f32; 2]) -> f32` | 0.5.0 |
 
@@ -193,6 +203,9 @@ Complete listing of all public types, traits, functions, and methods in spanda v
 | `progress` | fn | `pub fn progress(&self) -> f32` | 0.3.0 |
 | `is_complete` | fn | `pub fn is_complete(&self) -> bool` | 0.3.0 |
 | `resample` | fn | `pub fn resample(commands: &[PathCommand], count: usize) -> Vec<PathCommand>` | 0.8.0 |
+| `ShapeIndex` | enum | `ShapeIndex` | 0.9.2 |
+| `ShapeIndex::auto` | fn | `pub fn auto(from: &[[f32; 2]], to: &[[f32; 2]]) -> Self` | 0.9.2 |
+| `shape_index` | fn | `pub fn shape_index(mut self, index: ShapeIndex) -> Self` | 0.9.2 |
 
 ---
 
@@ -241,6 +254,11 @@ Complete listing of all public types, traits, functions, and methods in spanda v
 | `velocity` | fn | `pub fn velocity(&self) -> [f32; 2]` | 0.3.0 |
 | `is_dragging` | fn | `pub fn is_dragging(&self) -> bool` | 0.3.0 |
 | `on_pointer_up` | fn | `pub fn on_pointer_up(&self) -> InertiaN<[f32; 2]>` | 0.8.0 |
+| `on_drag_start` | fn | `pub fn on_drag_start<F: FnMut([f32; 2]) + 'static>(&mut self, f: F) -> &mut Self` | 0.9.2 |
+| `on_drag_end` | fn | `pub fn on_drag_end<F: FnMut([f32; 2], [f32; 2]) + 'static>(&mut self, f: F) -> &mut Self` | 0.9.2 |
+| `on_click` | fn | `pub fn on_click<F: FnMut([f32; 2]) + 'static>(&mut self, f: F) -> &mut Self` | 0.9.2 |
+| `on_throw_update` | fn | `pub fn on_throw_update<F: FnMut([f32; 2], [f32; 2]) + 'static>(&mut self, f: F) -> &mut Self` | 0.9.2 |
+| `click_threshold` | field | `pub click_threshold: f32` | 0.9.2 |
 
 ---
 
@@ -274,6 +292,11 @@ Complete listing of all public types, traits, functions, and methods in spanda v
 | `cancel_all` | fn | `pub fn cancel_all(&mut self)` | 0.3.0 |
 | `active_count` | fn | `pub fn active_count(&self) -> usize` | 0.3.0 |
 | `clock` | fn | `pub fn clock(&self) -> &ScrollClock` | 0.3.0 |
+| `nearest_snap_point` | fn | `pub fn nearest_snap_point(&self) -> Option<f32>` | 0.9.2 |
+| `on_enter` | fn | `pub fn on_enter<F: FnMut() + 'static>(&mut self, f: F) -> &mut Self` | 0.9.2 |
+| `on_leave` | fn | `pub fn on_leave<F: FnMut() + 'static>(&mut self, f: F) -> &mut Self` | 0.9.2 |
+| `on_enter_back` | fn | `pub fn on_enter_back<F: FnMut() + 'static>(&mut self, f: F) -> &mut Self` | 0.9.2 |
+| `on_leave_back` | fn | `pub fn on_leave_back<F: FnMut() + 'static>(&mut self, f: F) -> &mut Self` | 0.9.2 |
 | `ScrollClock::new` | fn | `pub fn new(start: f32, end: f32) -> Self` | 0.3.0 |
 | `set_range` | fn | `pub fn set_range(&mut self, start: f32, end: f32)` | 0.3.0 |
 
@@ -289,6 +312,9 @@ Complete listing of all public types, traits, functions, and methods in spanda v
 | `lerp_in_lab` | fn | `pub fn lerp_in_lab(a: Srgba, b: Srgba, t: f32) -> Srgba` | 0.7.0 |
 | `lerp_in_oklch` | fn | `pub fn lerp_in_oklch(a: Srgba, b: Srgba, t: f32) -> Srgba` | 0.7.0 |
 | `lerp_in_linear` | fn | `pub fn lerp_in_linear(a: Srgba, b: Srgba, t: f32) -> Srgba` | 0.7.0 |
+| `parse_hex` | fn | `pub fn parse_hex(s: &str) -> Result<Srgba, ParseColorError>` | 0.9.2 |
+| `parse_named` | fn | `pub fn parse_named(name: &str) -> Result<Srgba, ParseColorError>` | 0.9.2 |
+| `parse_color` | fn | `pub fn parse_color(s: &str) -> Result<Srgba, ParseColorError>` | 0.9.2 |
 
 ### Palette `Interpolate` implementations
 
@@ -346,6 +372,13 @@ Complete listing of all public types, traits, functions, and methods in spanda v
 | `PointerEvent` | struct | `{ x, y, client_x, client_y, pressure, device, button, timestamp }` | 0.8.0 |
 | `DeviceType` | enum | `Mouse, Touch, Pen` | 0.8.0 |
 | `ObserverOptions` | struct | `{ prevent_default, capture, passive }` | 0.8.0 |
+| `bind_with_options` | fn | `pub fn bind_with_options(element: &HtmlElement, options: ObserverOptions) -> Observer` | 0.9.2 |
+| `SplitTextOptions` | struct | `{ word_delimiter, chars_class, words_class, lines_class }` | 0.9.2 |
+| `from_str_with_options` | fn | `pub fn from_str_with_options(text: &str, options: SplitTextOptions) -> Self` | 0.9.2 |
+| `rebuild` | fn | `pub fn rebuild(&self, options: SplitTextOptions) -> Self` | 0.9.2 |
+| `FlipAnimation::on_enter` | fn | `pub fn on_enter<F: FnMut() + 'static>(mut self, f: F) -> Self` | 0.9.2 |
+| `FlipAnimation::on_leave` | fn | `pub fn on_leave<F: FnMut() + 'static>(mut self, f: F) -> Self` | 0.9.2 |
+| `FlipAnimation::on_complete` | fn | `pub fn on_complete<F: FnMut() + 'static>(mut self, f: F) -> Self` | 0.9.2 |
 
 ---
 

@@ -73,15 +73,19 @@ pub enum DeviceType {
 use spanda::integrations::wasm_dom::Observer;
 use web_sys::HtmlElement;
 
-// Observe a specific element
+// Observe a specific element with defaults
 let observer = Observer::new(&element);
 
-// Observe with options
-let observer = Observer::with_options(&element, ObserverOptions {
+// Observe with configurable bindings
+let options = ObserverOptions {
     prevent_default: true,    // Call preventDefault on touch events
-    capture: false,            // Use capture phase for listeners
-    passive: false,            // Allow preventDefault (non-passive)
-});
+    capture: false,           // Use capture phase for listeners
+    passive: false,           // Allow preventDefault
+    allow_clicks: true,       // Emits click events if drag distance is below tolerance
+    tolerance: 5.0,           // 5px threshold for drag vs click
+    lock_axis: None,          // Optionally lock to X or Y axis tracking (DragAxis enum)
+};
+let observer = Observer::bind_with_options(&element, options);
 ```
 
 ---
@@ -180,7 +184,7 @@ drop(observer); // Also removes listeners
 
 ---
 
-## Touch Event Handling
+## Touch Event Handling & Clicks
 
 By default, `Observer` calls `preventDefault()` on touch events to prevent scrolling while dragging. This behaviour is controlled by `ObserverOptions::prevent_default`.
 
@@ -203,9 +207,10 @@ let observer = Observer::with_options(&element, ObserverOptions {
 | `Observer` | struct | `pub struct Observer` | 0.8.0 |
 | `PointerEvent` | struct | `pub struct PointerEvent { x, y, client_x, client_y, pressure, device, button, timestamp }` | 0.8.0 |
 | `DeviceType` | enum | `pub enum DeviceType { Mouse, Touch, Pen }` | 0.8.0 |
-| `ObserverOptions` | struct | `pub struct ObserverOptions { prevent_default, capture, passive }` | 0.8.0 |
+| `ObserverOptions` | struct | `pub struct ObserverOptions { prevent_default, capture, passive, allow_clicks, tolerance, lock_axis }` | 0.8.0 |
 | `Observer::new` | fn | `pub fn new(element: &HtmlElement) -> Self` | 0.8.0 |
 | `with_options` | fn | `pub fn with_options(element: &HtmlElement, options: ObserverOptions) -> Self` | 0.8.0 |
+| `bind_with_options` | fn | `pub fn bind_with_options(element: &HtmlElement, options: ObserverOptions) -> Self` | 0.9.2 |
 | `on_press` | fn | `pub fn on_press(&mut self, f: impl FnMut(PointerEvent) + 'static)` | 0.8.0 |
 | `on_move` | fn | `pub fn on_move(&mut self, f: impl FnMut(PointerEvent) + 'static)` | 0.8.0 |
 | `on_release` | fn | `pub fn on_release(&mut self, f: impl FnMut(PointerEvent) + 'static)` | 0.8.0 |

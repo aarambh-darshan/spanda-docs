@@ -58,6 +58,29 @@ let lines = SplitText::detect_lines(&container);
 
 ---
 
+## Configuration
+
+SplitText behaviour can be customised via `SplitTextOptions`:
+
+```rust
+use spanda::integrations::split_text::{SplitText, SplitTextOptions};
+
+let options = SplitTextOptions {
+    word_delimiter: " ".to_string(), // Delimiter for splitting words
+    chars_class: "char".to_string(), // CSS class for char spans
+    words_class: "word".to_string(), // CSS class for word spans
+    lines_class: "line".to_string(), // CSS class for line spans
+};
+
+// Initialise with options
+let split = SplitText::from_str_with_options("Hello World", options.clone());
+
+// Rebuild an existing split with new options
+let new_split = split.rebuild(options);
+```
+
+---
+
 ## Data Structures
 
 ```rust
@@ -84,7 +107,10 @@ pub struct SplitWord {
 | `SplitText` | struct | `pub struct SplitText` | 0.8.0 |
 | `SplitChar` | struct | `pub struct SplitChar { ch, index, word_index }` | 0.8.0 |
 | `SplitWord` | struct | `pub struct SplitWord { text, index, char_start, char_end }` | 0.8.0 |
+| `SplitTextOptions` | struct | `pub struct SplitTextOptions { word_delimiter, chars_class, words_class, lines_class }` | 0.9.2 |
 | `SplitText::from_str` | fn | `pub fn from_str(text: &str) -> Self` | 0.8.0 |
+| `from_str_with_options` | fn | `pub fn from_str_with_options(text: &str, options: SplitTextOptions) -> Self` | 0.9.2 |
+| `rebuild` | fn | `pub fn rebuild(&self, options: SplitTextOptions) -> Self` | 0.9.2 |
 | `chars` | fn | `pub fn chars(&self) -> &[SplitChar]` | 0.8.0 |
 | `words` | fn | `pub fn words(&self) -> &[SplitWord]` | 0.8.0 |
 | `char_count` | fn | `pub fn char_count(&self) -> usize` | 0.8.0 |
